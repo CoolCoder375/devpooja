@@ -285,6 +285,13 @@ body.mt-home main { padding-top: 0; }
 .mt-hero-center { justify-content: flex-start; padding-top: 0; }
 .mt-hero-center .mt-hero-copy { margin: auto 0; }
 
+/* ---------- Incense sticks either side of the bell ---------- */
+.mt-hero .smoke-canvas { z-index: 1; }
+.mt-hero .incense-decor { z-index: 2; align-items: flex-end; padding-bottom: 22px; }
+.mt-hero .incense-left { left: 4%; }
+.mt-hero .incense-right { right: 4%; }
+.mt-hero .incense-stick-svg { height: 320px; min-height: 0; max-height: none; }
+
 /* ---------- Temple bell (ghanta) ---------- */
 .mt-bell-wrap {
     position: relative;
@@ -832,8 +839,6 @@ a.mt-contact-item:hover { box-shadow: 0 4px 0 var(--mt-gold); color: var(--mt-in
 }
 
 /* ---------- Floating bits re-skinned ---------- */
-body.mt-home .cart-float-btn { background: var(--mt-gold); border: 2px solid var(--mt-ink); box-shadow: 0 6px 18px rgba(42, 26, 5, .25); }
-body.mt-home .cart-badge { background: var(--mt-kumkum-2); }
 body.mt-home .pandit-circle { background: var(--mt-kumkum); border: 2px solid var(--mt-gold-soft); }
 
 /* ---------- Responsive ---------- */
@@ -858,6 +863,15 @@ body.mt-home .pandit-circle { background: var(--mt-kumkum); border: 2px solid va
     .mt-nav { display: none; flex-direction: column; align-items: center; gap: 0; }
     .mt-nav.is-open { display: flex; }
     .mt-nav a { padding: 12px 0; }
+}
+
+@media (max-width: 900px) {
+    .mt-hero .incense-decor { display: flex; padding-bottom: 14px; }
+    .mt-hero .incense-stick-svg { height: 210px; }
+    .mt-hero .incense-left { left: 1%; }
+    .mt-hero .incense-right { right: 1%; }
+    .mt-hero-copy { max-width: calc(100% - 72px); }
+    .mt-hero-copy .mt-btn { white-space: nowrap; padding-left: 22px; padding-right: 22px; }
 }
 
 @media (max-width: 640px) {
