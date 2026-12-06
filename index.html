@@ -14,6 +14,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Nunito:wght@400;600;700;800&family=Crimson+Text:wght@400;600;700&family=Noto+Sans+Devanagari:wght@400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="css/home-mangal.css">
+    <link rel="stylesheet" href="css/cart-mangal.css">
     <link rel="icon" type="image/png" href="images/logo.png">
 </head>
 <body class="mt-home no-pandit"><!-- remove "no-pandit" once the Pandit Ji page is approved -->
@@ -145,6 +146,34 @@
                 </svg>
             </div>
 
+                    <!-- Temple bell (ghanta) — tap to ring -->
+                    <div class="mt-bell-wrap">
+                        <button type="button" class="mt-bell is-idle" id="mtBell" aria-label="Ring the temple bell">
+                            <span class="mt-bell-chain" aria-hidden="true"></span>
+                            <svg class="mt-bell-svg" viewBox="0 0 80 100" aria-hidden="true">
+                                <defs>
+                                    <linearGradient id="mtBrass" x1="0" y1="0" x2="1" y2="0">
+                                        <stop offset="0" stop-color="#9C6E12"/>
+                                        <stop offset=".35" stop-color="#F4D27A"/>
+                                        <stop offset=".6" stop-color="#D4A72C"/>
+                                        <stop offset="1" stop-color="#8A5E0C"/>
+                                    </linearGradient>
+                                </defs>
+                                <circle cx="40" cy="7" r="5.5" fill="none" stroke="#D4A72C" stroke-width="3"/>
+                                <rect x="33" y="12" width="14" height="8" rx="3" fill="url(#mtBrass)" stroke="#2A1A05" stroke-width="1.5"/>
+                                <g class="mt-bell-clapper"><path d="M40 60v22" stroke="#2A1A05" stroke-width="2.5"/><circle cx="40" cy="85" r="6" fill="url(#mtBrass)" stroke="#2A1A05" stroke-width="1.5"/></g>
+                                <path d="M40 19c-14 0-21 10-21 25v15c0 6-6 10-11 14h64c-5-4-11-8-11-14V44c0-15-7-25-21-25z" fill="url(#mtBrass)" stroke="#2A1A05" stroke-width="1.8" stroke-linejoin="round"/>
+                                <rect x="6" y="71" width="68" height="7" rx="3.5" fill="url(#mtBrass)" stroke="#2A1A05" stroke-width="1.8"/>
+                                <path d="M24 52h32" stroke="#9E1B1F" stroke-width="2.5" stroke-linecap="round"/>
+                                <path d="M28 33c2-5 5-7 8-8" stroke="#FFF6D8" stroke-width="2.5" stroke-linecap="round" fill="none" opacity=".8"/>
+                            </svg>
+                        </button>
+                        <span class="mt-bell-hint" id="mtBellHint" aria-hidden="true">Tap to ring</span>
+                        <button type="button" class="mt-sound-btn" id="mtSoundBtn" aria-pressed="true" aria-label="Bell sound on">
+                            <svg class="on" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9z"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></svg>
+                            <svg class="off" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9z"/><path d="M17 9l5 6M22 9l-5 6"/></svg>
+                        </button>
+                    </div>
                     <div class="mt-hero-copy">
                         <span class="mt-pill">THE DEVPOOJA</span>
                         <p class="mt-hero-shloka" lang="hi">॥ श्री गणेशाय नमः ॥</p>
@@ -775,6 +804,80 @@
             window.addEventListener('resize', resize);
             resize();
             tick();
+        })();
+
+        // ── Temple bell (ghanta): tap to ring ─────────────────────────
+        (function() {
+            var bell = document.getElementById('mtBell');
+            var hint = document.getElementById('mtBellHint');
+            var soundBtn = document.getElementById('mtSoundBtn');
+            if (!bell) return;
+
+            var soundOn = true;
+            try { soundOn = localStorage.getItem('mt_bell_sound') !== 'off'; } catch (e) {}
+            function paintSound() {
+                if (!soundBtn) return;
+                soundBtn.setAttribute('aria-pressed', soundOn ? 'true' : 'false');
+                soundBtn.setAttribute('aria-label', soundOn ? 'Bell sound on' : 'Bell sound off');
+                soundBtn.classList.toggle('is-off', !soundOn);
+            }
+            paintSound();
+            if (soundBtn) soundBtn.addEventListener('click', function() {
+                soundOn = !soundOn;
+                try { localStorage.setItem('mt_bell_sound', soundOn ? 'on' : 'off'); } catch (e) {}
+                paintSound();
+            });
+
+            // Synthesised bronze bell: inharmonic partials with long, staggered decays
+            var ctx = null;
+            var PARTIALS = [
+                [0.50, 0.30, 4.5], [1.00, 0.45, 3.6], [1.19, 0.22, 2.8], [1.51, 0.18, 2.2],
+                [2.00, 0.16, 1.8], [2.51, 0.10, 1.3], [2.66, 0.08, 1.1], [3.01, 0.06, 0.9]
+            ];
+            function strike() {
+                if (!soundOn) return;
+                var AC = window.AudioContext || window.webkitAudioContext;
+                if (!AC) return;
+                if (!ctx) ctx = new AC();
+                if (ctx.state === 'suspended') ctx.resume();
+                var now = ctx.currentTime;
+                var base = 560 + Math.random() * 30;
+                var master = ctx.createGain();
+                master.gain.value = 0.22;
+                master.connect(ctx.destination);
+                PARTIALS.forEach(function(p) {
+                    var osc = ctx.createOscillator();
+                    var g = ctx.createGain();
+                    osc.type = 'sine';
+                    osc.frequency.value = base * p[0];
+                    g.gain.setValueAtTime(0.0001, now);
+                    g.gain.exponentialRampToValueAtTime(p[1], now + 0.006);
+                    g.gain.exponentialRampToValueAtTime(0.0001, now + p[2]);
+                    osc.connect(g); g.connect(master);
+                    osc.start(now); osc.stop(now + p[2] + 0.05);
+                });
+            }
+
+            function ripple() {
+                var r = document.createElement('span');
+                r.className = 'mt-bell-ripple';
+                r.setAttribute('aria-hidden', 'true');
+                bell.parentNode.appendChild(r);
+                r.addEventListener('animationend', function() { r.remove(); });
+            }
+
+            bell.addEventListener('click', function() {
+                bell.classList.remove('is-idle', 'is-ringing');
+                void bell.offsetWidth;            // restart the swing on repeated taps
+                bell.classList.add('is-ringing');
+                strike();
+                ripple();
+                setTimeout(ripple, 180);
+                if (hint) hint.classList.add('is-hidden');
+            });
+            bell.addEventListener('animationend', function(e) {
+                if (e.animationName === 'mtBellSwing') bell.classList.remove('is-ringing');
+            });
         })();
 
     </script>
