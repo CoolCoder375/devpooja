@@ -86,11 +86,34 @@
     function outCubic(t) { return 1 - Math.pow(1 - t, 3); }
     function outBack(t) { var c = 1.6; return t === 0 ? 0 : 1 + (c + 1) * Math.pow(t - 1, 3) + c * Math.pow(t - 1, 2); }
 
+    // ── slow, eased scroll (the browser's own smooth scroll is too quick
+    //    for a story); any wheel / touch / key from the visitor cancels it ──
+    var glide = null;
+    function stopGlide() { if (glide) { cancelAnimationFrame(glide); glide = null; } }
+    ['wheel', 'touchstart', 'keydown', 'mousedown'].forEach(function (ev) {
+        window.addEventListener(ev, stopGlide, { passive: true });
+    });
+    function glideTo(y) {
+        stopGlide();
+        var from = window.scrollY, dist = y - from;
+        if (Math.abs(dist) < 2) return;
+        // ~1.1 s per screen height, between 2.5 s and 6 s
+        var dur = Math.min(6000, Math.max(2500, Math.abs(dist) / window.innerHeight * 1100));
+        var t0 = null;
+        function step(now) {
+            if (t0 === null) t0 = now;
+            var t = Math.min(1, (now - t0) / dur);
+            window.scrollTo(0, from + dist * inOut(t));
+            glide = t < 1 ? requestAnimationFrame(step) : null;
+        }
+        glide = requestAnimationFrame(step);
+    }
+
     var cornered = false;
 
     // Tap Ganesh ji: ring the bell (in the sanctum) or go back up (from the corner)
     dev.addEventListener('click', function () {
-        if (cornered) { window.scrollTo({ top: story.offsetTop, behavior: reduce ? 'auto' : 'smooth' }); return; }
+        if (cornered) { if (reduce) window.scrollTo(0, story.offsetTop); else glideTo(story.offsetTop); return; }
         unlock();
         // resume() is async on first tap; ring as soon as the context runs
         setTimeout(bell, actx && actx.state === 'running' ? 0 : 60);
@@ -132,7 +155,7 @@
     }
 
     if (hint) hint.addEventListener('click', function () {
-        window.scrollTo({ top: top0 + range * 0.8, behavior: 'smooth' });
+        glideTo(top0 + range * 0.8);
     });
 
     var rang = false, dustAlpha = 1;
