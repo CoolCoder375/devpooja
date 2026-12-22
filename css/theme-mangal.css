@@ -7,23 +7,23 @@
 
 :root {
     /* old tokens, re-mapped */
-    --primary-cyan: #9E1B1F;          /* kumkum (links, borders, accents) */
-    --primary-green: #D4A72C;         /* temple gold */
-    --primary-orange: #E2681A;        /* saffron */
+    --primary-cyan: #2F6E66;          /* peacock teal (links, borders, accents) */
+    --primary-green: #C9A24D;         /* gold foil */
+    --primary-orange: #B9853A;        /* muted saffron-gold */
     --accent-color: #2E7D4F;          /* tulsi green */
-    --text-dark: #2A1A05;
-    --bg-cream: #FFF9EE;
-    --gradient-primary: linear-gradient(135deg, #B8131F, #E2681A);
-    --gradient-subtle: linear-gradient(135deg, rgba(212, 167, 44, .35), rgba(226, 104, 26, .25));
+    --text-dark: #1F3A36;
+    --bg-cream: #F2F8F4;
+    --gradient-primary: linear-gradient(135deg, #2F6E66, #3E8C82);
+    --gradient-subtle: linear-gradient(135deg, rgba(201, 162, 77, .30), rgba(62, 140, 130, .22));
 
     /* Mangal Toran tokens */
-    --mt-ink: #2A1A05;
-    --mt-ink-soft: #4A3618;
-    --mt-muted: #6B5535;
-    --mt-cream: #FFF9EE;
-    --mt-cream-2: #FFF1CF;
-    --mt-gold: #D4A72C;
-    --mt-gold-soft: #FFE39A;
+    --mt-ink: #1F3A36;
+    --mt-ink-soft: #355550;
+    --mt-muted: #56706B;
+    --mt-cream: #F2F8F4;
+    --mt-cream-2: #DCEEE5;
+    --mt-gold: #C9A24D;
+    --mt-gold-soft: #EBD49A;
     --mt-kumkum: #9E1B1F;
     --mt-leaf: #2E7D4F;
     --mt-display: 'Cinzel', 'Crimson Text', serif;
@@ -44,7 +44,7 @@ h1, h2, .section-title, .page-title, .product-title {
 .header {
     background: rgba(255, 249, 238, .98);
     border-bottom: 2px solid var(--mt-gold);
-    box-shadow: 0 2px 16px rgba(42, 26, 5, .08);
+    box-shadow: 0 2px 16px rgba(20, 52, 48, .08);
 }
 .header::after {
     content: '';
@@ -87,9 +87,9 @@ h1, h2, .section-title, .page-title, .product-title {
 .page-header {
     position: relative;
     background:
-        radial-gradient(circle, rgba(255, 227, 154, .55) 2.5px, transparent 3px) 0 0 / 36.77px 36.77px,
-        repeating-linear-gradient(45deg, rgba(255, 227, 154, .14) 0 2px, transparent 2px 26px),
-        repeating-linear-gradient(-45deg, rgba(255, 227, 154, .14) 0 2px, transparent 2px 26px),
+        radial-gradient(circle, rgba(235, 212, 154, .55) 2.5px, transparent 3px) 0 0 / 36.77px 36.77px,
+        repeating-linear-gradient(45deg, rgba(235, 212, 154, .14) 0 2px, transparent 2px 26px),
+        repeating-linear-gradient(-45deg, rgba(235, 212, 154, .14) 0 2px, transparent 2px 26px),
         var(--mt-kumkum);
 }
 .page-title { color: #fff; }
@@ -110,12 +110,12 @@ h1, h2, .section-title, .page-title, .product-title {
     background: #fff;
     border: 2px solid var(--mt-ink) !important;
     border-radius: 22px !important;
-    box-shadow: 0 6px 0 rgba(42, 26, 5, .12) !important;
+    box-shadow: 0 6px 0 rgba(20, 52, 48, .12) !important;
     overflow: hidden;
 }
 .product-card:hover,
 .desktop-product-card:hover {
-    box-shadow: 0 9px 0 rgba(42, 26, 5, .16) !important;
+    box-shadow: 0 9px 0 rgba(20, 52, 48, .16) !important;
 }
 .product-price, .price-amount, .product-price-detail { color: var(--mt-kumkum); }
 .btn-add-cart, .btn-add-cart-detail {
@@ -152,7 +152,7 @@ h1, h2, .section-title, .page-title, .product-title {
 .footer {
     position: relative;
     background: var(--mt-ink);
-    color: #E9DDC4;
+    color: #E2EEE8;
     margin-top: 46px;
 }
 .footer::before {
@@ -169,7 +169,7 @@ h1, h2, .section-title, .page-title, .product-title {
         conic-gradient(from 135deg at 50% 0, #2E7D4F 90deg, transparent 0) 0 22px / 56px 24px repeat-x;
 }
 .footer-section h4, .footer-social h4 { color: var(--mt-gold-soft); }
-.footer-section ul li a { color: #E9DDC4; }
+.footer-section ul li a { color: #E2EEE8; }
 .footer-section ul li a:hover { color: var(--mt-gold-soft); }
 .footer-logo { background: var(--mt-cream); border-radius: 50%; padding: 6px; height: 72px; }
 .footer-bottom, .footer-social { border-top-color: rgba(233, 221, 196, .2); color: #BFAF8E; }
@@ -182,7 +182,7 @@ input:focus, select:focus, textarea:focus {
 }
 
 /* ---------- Order placed: shankh moment ---------- */
-.order-success-overlay { background: rgba(42, 26, 5, .78); padding: 16px; }
+.order-success-overlay { background: rgba(20, 52, 48, .78); padding: 16px; }
 .order-success-modal {
     position: relative;
     background: var(--mt-cream);
@@ -218,7 +218,7 @@ input:focus, select:focus, textarea:focus {
     animation: skRise .6s cubic-bezier(.2, .9, .3, 1.3) both;
 }
 .sk-btn:focus-visible { outline: 3px solid var(--mt-gold); outline-offset: 4px; border-radius: 12px; }
-.sk-svg { width: 172px; height: auto; display: block; filter: drop-shadow(0 6px 8px rgba(42, 26, 5, .25)); transform-origin: 20% 55%; }
+.sk-svg { width: 172px; height: auto; display: block; filter: drop-shadow(0 6px 8px rgba(20, 52, 48, .25)); transform-origin: 20% 55%; }
 .sk-stage.is-blowing .sk-svg { animation: skBlow var(--sk-dur, 2.4s) ease-in-out; }
 
 /* sound waves leave the shankh's mouth (right side) */

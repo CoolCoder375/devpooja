@@ -86,25 +86,29 @@
     function outCubic(t) { return 1 - Math.pow(1 - t, 3); }
     function outBack(t) { var c = 1.6; return t === 0 ? 0 : 1 + (c + 1) * Math.pow(t - 1, 3) + c * Math.pow(t - 1, 2); }
 
-    // ── slow, eased scroll (the browser's own smooth scroll is too quick
-    //    for a story); any wheel / touch / key from the visitor cancels it ──
-    var glide = null;
-    function stopGlide() { if (glide) { cancelAnimationFrame(glide); glide = null; } }
+    // ── eased scroll used for every programmatic move. A free glide (corner
+    //    Ganesh ji → top) stops on any visitor input; a scene glide is locked. ──
+    var glide = null, locked = false;
+    function stopGlide() {
+        if (locked) return;
+        if (glide) { cancelAnimationFrame(glide); glide = null; }
+    }
     ['wheel', 'touchstart', 'keydown', 'mousedown'].forEach(function (ev) {
         window.addEventListener(ev, stopGlide, { passive: true });
     });
-    function glideTo(y) {
-        stopGlide();
+    function glideTo(y, dur, done) {
+        if (glide) { cancelAnimationFrame(glide); glide = null; }
         var from = window.scrollY, dist = y - from;
-        if (Math.abs(dist) < 2) return;
-        // ~1.1 s per screen height, between 2.5 s and 6 s
-        var dur = Math.min(6000, Math.max(2500, Math.abs(dist) / window.innerHeight * 1100));
+        if (Math.abs(dist) < 2) { if (done) done(); return; }
+        // default: ~1.1 s per screen height, between 2.5 s and 6 s
+        dur = dur || Math.min(6000, Math.max(2500, Math.abs(dist) / window.innerHeight * 1100));
         var t0 = null;
         function step(now) {
             if (t0 === null) t0 = now;
             var t = Math.min(1, (now - t0) / dur);
             window.scrollTo(0, from + dist * inOut(t));
-            glide = t < 1 ? requestAnimationFrame(step) : null;
+            if (t < 1) glide = requestAnimationFrame(step);
+            else { glide = null; if (done) done(); }
         }
         glide = requestAnimationFrame(step);
     }
@@ -154,9 +158,80 @@
         sizeCanvas();
     }
 
-    if (hint) hint.addEventListener('click', function () {
-        glideTo(top0 + range * 0.8);
+    // ── one gesture = one scene ──────────────────────────────────────
+    // Inside the story, a single swipe / wheel turn / arrow key glides all the
+    // way from Ganesh ji to the thali (or back). Input is swallowed while the
+    // glide runs, so phone momentum can't leave it stuck half-way.
+    var THALI_P = 0.8, coolUntil = 0;
+    function thaliY() { return top0 + range * THALI_P; }
+    function wants(dir) {
+        var y = window.scrollY, ty = thaliY();
+        return dir > 0 ? (y >= top0 - 2 && y < ty - 3) : (y > top0 + 3 && y <= ty + 4);
+    }
+    function sceneGlide(dir) {
+        locked = true;
+        var mobile = window.innerWidth < 640;
+        glideTo(dir > 0 ? thaliY() : top0, mobile ? 1300 : 1500, function () {
+            locked = false;
+            coolUntil = Date.now() + 450;      // let trailing trackpad inertia die out
+        });
+    }
+
+    window.addEventListener('wheel', function (e) {
+        if (e.ctrlKey) return;                 // pinch-zoom
+        if (locked || Date.now() < coolUntil) {
+            if (window.scrollY <= thaliY() + 4) e.preventDefault();
+            return;
+        }
+        var dir = e.deltaY > 0 ? 1 : e.deltaY < 0 ? -1 : 0;
+        if (dir && wants(dir)) { e.preventDefault(); sceneGlide(dir); }
+    }, { passive: false });
+
+    var touchY = null, touchMode = null;      // null = undecided, 'scene', 'native'
+    window.addEventListener('touchstart', function (e) {
+        touchY = e.touches[0].clientY;
+        touchMode = locked ? 'scene' : null;
+    }, { passive: true });
+    window.addEventListener('touchmove', function (e) {
+        if (touchY === null) return;
+        if (e.touches.length > 1) { if (!locked) touchMode = 'native'; return; }   // pinch-zoom
+        if (touchMode === 'scene' || locked) { e.preventDefault(); return; }
+        if (touchMode === 'native') return;
+        var dy = touchY - e.touches[0].clientY;
+        if (!dy) return;
+        var dir = dy > 0 ? 1 : -1;
+        if (wants(dir)) { touchMode = 'scene'; e.preventDefault(); sceneGlide(dir); }
+        else touchMode = 'native';
+    }, { passive: false });
+    window.addEventListener('touchend', function () { touchY = null; }, { passive: true });
+
+    window.addEventListener('keydown', function (e) {
+        var t = e.target;
+        if (t && (t.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName))) return;
+        var down = /^(ArrowDown|PageDown| |Spacebar)$/.test(e.key) && !e.shiftKey;
+        var up = /^(ArrowUp|PageUp)$/.test(e.key) || (e.key === ' ' && e.shiftKey);
+        if (locked && (down || up)) { e.preventDefault(); return; }
+        var dir = down ? 1 : up ? -1 : 0;
+        if (dir && wants(dir)) { e.preventDefault(); sceneGlide(dir); }
     });
+
+    // Safety net: if anything (a scrollbar drag, momentum, a link) leaves the
+    // page parked mid-transition, finish the move in the direction it was going.
+    var lastY = window.scrollY, lastDir = 1, settleT = null;
+    window.addEventListener('scroll', function () {
+        var y = window.scrollY;
+        if (y !== lastY) lastDir = y > lastY ? 1 : -1;
+        lastY = y;
+        clearTimeout(settleT);
+        if (locked) return;
+        settleT = setTimeout(function () {
+            if (locked || touchY !== null) return;
+            var p = (window.scrollY - top0) / range;
+            if (p > .02 && p < THALI_P - .03) sceneGlide(lastDir);
+        }, 160);
+    }, { passive: true });
+
+    if (hint) hint.addEventListener('click', function () { sceneGlide(1); });
 
     var rang = false, dustAlpha = 1;
     function update() {
@@ -260,7 +335,7 @@
             var a = (.35 + .45 * Math.sin(m.ph * 1.7)) * dustAlpha;
             if (a <= 0) continue;
             ctx.globalAlpha = a;
-            ctx.fillStyle = '#FFD98A';
+            ctx.fillStyle = '#F1DCA0';
             ctx.beginPath();
             ctx.arc(m.x, m.y, m.r, 0, Math.PI * 2);
             ctx.fill();

@@ -6,14 +6,14 @@
    ========================================================================== */
 
 :root {
-    --mt-ink: #2A1A05;
-    --mt-ink-soft: #4A3618;
-    --mt-muted: #6B5535;
-    --mt-cream: #FFF9EE;
-    --mt-cream-2: #FFF1CF;
-    --mt-line: #EFE3C8;
-    --mt-gold: #D4A72C;
-    --mt-gold-soft: #FFE39A;
+    --mt-ink: #1F3A36;
+    --mt-ink-soft: #355550;
+    --mt-muted: #56706B;
+    --mt-cream: #F2F8F4;
+    --mt-cream-2: #DCEEE5;
+    --mt-line: #CFE3D9;
+    --mt-gold: #C9A24D;
+    --mt-gold-soft: #EBD49A;
     --mt-kumkum: #9E1B1F;
     --mt-kumkum-2: #B8131F;
     --mt-haldi: #F2B01E;
@@ -183,9 +183,9 @@ body.mt-home main { padding-top: 0; }
 /* kumkum ground with a gold kolam lattice */
 .mt-pat-kolam {
     background:
-        radial-gradient(circle, rgba(255, 227, 154, .55) 2.5px, transparent 3px) 0 0 / 36.77px 36.77px,
-        repeating-linear-gradient(45deg, rgba(255, 227, 154, .14) 0 2px, transparent 2px 26px),
-        repeating-linear-gradient(-45deg, rgba(255, 227, 154, .14) 0 2px, transparent 2px 26px),
+        radial-gradient(circle, rgba(235, 212, 154, .55) 2.5px, transparent 3px) 0 0 / 36.77px 36.77px,
+        repeating-linear-gradient(45deg, rgba(235, 212, 154, .14) 0 2px, transparent 2px 26px),
+        repeating-linear-gradient(-45deg, rgba(235, 212, 154, .14) 0 2px, transparent 2px 26px),
         var(--mt-kumkum);
 }
 /* tulsi / mango-leaf zigzag */
@@ -209,7 +209,7 @@ body.mt-home main { padding-top: 0; }
 .mt-rim {
     position: absolute;
     inset: 14px;
-    border: 2px solid rgba(255, 227, 154, .9);
+    border: 2px solid rgba(235, 212, 154, .9);
     border-radius: 16px;
     pointer-events: none;
     z-index: 2;
@@ -231,7 +231,7 @@ body.mt-home main { padding-top: 0; }
     margin: 0 16px;
     border-radius: 22px;
     overflow: hidden;
-    box-shadow: 0 8px 0 rgba(42, 26, 5, .12);
+    box-shadow: 0 8px 0 rgba(20, 52, 48, .12);
 }
 
 .mt-hero-panel {
@@ -383,15 +383,15 @@ body.mt-home main { padding-top: 0; }
     width: 44px;
     height: 44px;
     border-radius: 50%;
-    border: 1.5px solid rgba(255, 227, 154, .7);
-    background: rgba(42, 26, 5, .35);
+    border: 1.5px solid rgba(235, 212, 154, .7);
+    background: rgba(20, 52, 48, .35);
     color: var(--mt-gold-soft);
     display: flex;
     align-items: center;
     justify-content: center;
     cursor: pointer;
 }
-.mt-sound-btn:hover { background: rgba(42, 26, 5, .55); }
+.mt-sound-btn:hover { background: rgba(20, 52, 48, .55); }
 .mt-sound-btn .off { display: none; }
 .mt-sound-btn.is-off .on { display: none; }
 .mt-sound-btn.is-off .off { display: block; }
@@ -568,10 +568,10 @@ body.mt-home main { padding-top: 0; }
     overflow: hidden;
     display: flex;
     flex-direction: column;
-    box-shadow: 0 6px 0 rgba(42, 26, 5, .12);
+    box-shadow: 0 6px 0 rgba(20, 52, 48, .12);
     transition: transform .15s ease, box-shadow .15s ease;
 }
-.mt-card:hover { transform: translateY(-3px); box-shadow: 0 9px 0 rgba(42, 26, 5, .16); }
+.mt-card:hover { transform: translateY(-3px); box-shadow: 0 9px 0 rgba(20, 52, 48, .16); }
 .mt-card-img { display: block; aspect-ratio: 1 / 1; background: var(--mt-cream); overflow: hidden; }
 .mt-card-img img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .3s ease; }
 .mt-card:hover .mt-card-img img { transform: scale(1.04); }
@@ -691,7 +691,7 @@ body.mt-home main { padding-top: 0; }
 .mt-gift-list li {
     padding: 6px 12px;
     border-radius: 999px;
-    border: 1.5px solid rgba(255, 227, 154, .7);
+    border: 1.5px solid rgba(235, 212, 154, .7);
     color: var(--mt-gold-soft);
     font-weight: 700;
     font-size: 14px;
@@ -709,7 +709,7 @@ body.mt-home main { padding-top: 0; }
     border: 2px solid var(--mt-ink);
     border-radius: 24px;
     padding: 28px 32px;
-    box-shadow: 0 6px 0 rgba(42, 26, 5, .1);
+    box-shadow: 0 6px 0 rgba(20, 52, 48, .1);
 }
 .mt-pandit-ico {
     width: 92px;
@@ -776,7 +776,7 @@ a.mt-contact-item:hover { box-shadow: 0 4px 0 var(--mt-gold); color: var(--mt-in
     display: flex;
     flex-direction: column;
     gap: 14px;
-    box-shadow: 0 6px 0 rgba(42, 26, 5, .1);
+    box-shadow: 0 6px 0 rgba(20, 52, 48, .1);
 }
 .mt-contact .contact-form h3 { margin: 0 0 4px; font-family: var(--mt-display); font-size: 26px; color: var(--mt-ink); }
 .mt-field { display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 800; }
@@ -814,7 +814,7 @@ a.mt-contact-item:hover { box-shadow: 0 4px 0 var(--mt-gold); color: var(--mt-in
 .mt-submit:hover { background: #C3961F; }
 
 /* ---------- Footer ---------- */
-.mt-footer { background: var(--mt-ink); color: #E9DDC4; padding: 56px 0 28px; }
+.mt-footer { background: var(--mt-ink); color: #E2EEE8; padding: 56px 0 28px; }
 .mt-footer-grid {
     display: grid;
     grid-template-columns: 1.3fr 1fr 1fr 1.2fr;
@@ -824,7 +824,7 @@ a.mt-contact-item:hover { box-shadow: 0 4px 0 var(--mt-gold); color: var(--mt-in
 .mt-footer p { margin: 12px 0 0; font-size: 15px; line-height: 1.6; }
 .mt-footer h4 { margin: 0 0 12px; font-weight: 800; color: var(--mt-gold-soft); font-size: 15px; letter-spacing: .06em; }
 .mt-footer ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 10px; }
-.mt-footer a { color: #E9DDC4; text-decoration: none; font-size: 15px; }
+.mt-footer a { color: #E2EEE8; text-decoration: none; font-size: 15px; }
 .mt-footer a:hover { color: var(--mt-gold-soft); }
 .mt-footer .footer-social { border-top: 1px solid rgba(233, 221, 196, .2); margin-top: 36px; padding: 28px 0 0; text-align: center; }
 .mt-footer .footer-social h4 { color: var(--mt-gold-soft); }

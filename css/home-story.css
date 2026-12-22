@@ -19,7 +19,7 @@ body.ds-home { --ds-head: 68px; }
     right: 0;
     z-index: 60;
     background: rgba(255, 249, 238, .96);
-    box-shadow: 0 1px 0 rgba(42, 26, 5, .12), 0 6px 18px rgba(42, 26, 5, .08);
+    box-shadow: 0 1px 0 rgba(20, 52, 48, .12), 0 6px 18px rgba(20, 52, 48, .08);
     transition: background .45s ease, box-shadow .45s ease, color .45s ease;
 }
 .ds-header .mt-header-row { padding: 8px 0; min-height: var(--ds-head); }
@@ -27,7 +27,7 @@ body.ds-home { --ds-head: 68px; }
     width: 52px;
     height: 52px;
     border-radius: 50%;
-    background: #FFF9EE;
+    background: #F2F8F4;
     padding: 3px;
     box-shadow: 0 0 0 1.5px var(--mt-gold);
 }
@@ -36,10 +36,10 @@ body.ds-home { --ds-head: 68px; }
 
 .ds-header.is-dark { background: transparent; box-shadow: none; }
 .ds-header.is-dark .mt-icon-btn { color: var(--mt-gold-soft); }
-.ds-header.is-dark .mt-icon-btn:hover { background: rgba(255, 227, 154, .12); }
+.ds-header.is-dark .mt-icon-btn:hover { background: rgba(235, 212, 154, .12); }
 .ds-header.is-dark .mt-call {
-    background: rgba(255, 227, 154, .06);
-    border-color: rgba(255, 227, 154, .35);
+    background: rgba(235, 212, 154, .06);
+    border-color: rgba(235, 212, 154, .35);
     color: var(--mt-gold-soft);
 }
 
@@ -60,9 +60,9 @@ body.ds-home { --ds-head: 68px; }
     align-items: center;
     gap: 0;
     background: var(--mt-cream);
-    border-top: 1px solid rgba(42, 26, 5, .12);
+    border-top: 1px solid rgba(20, 52, 48, .12);
     border-bottom: 2px solid var(--mt-gold);
-    box-shadow: 0 16px 30px rgba(42, 26, 5, .18);
+    box-shadow: 0 16px 30px rgba(20, 52, 48, .18);
 }
 .ds-header .mt-nav.is-open { display: flex; }
 .ds-header .mt-nav a { padding: 11px 0; }
@@ -80,20 +80,33 @@ body.ds-home { --ds-head: 68px; }
     position: absolute;
     inset: 0;
     background:
-        radial-gradient(ellipse 70% 55% at 50% 60%, #3E2309 0%, #1C1005 48%, #0A0602 100%);
+        radial-gradient(ellipse 72% 58% at 50% 58%, #2F6A62 0%, #1B4641 46%, #0F2B28 100%);
 }
 .ds-bg-light {
     position: absolute;
     inset: 0;
     opacity: var(--light);
     background:
-        radial-gradient(circle at 50% 58%, #FFFBF0 0%, #FDEFC9 55%, #F3D38A 100%);
+        radial-gradient(circle at 50% 55%, #F7FBF8 0%, #E4F2EB 52%, #C8E3D7 100%);
+}
+/* thin double gold-foil frame, like a pooja invitation card */
+.ds-bg-light::before {
+    content: "";
+    position: absolute;
+    top: calc(var(--ds-head) + 10px);
+    left: 18px;
+    right: 18px;
+    bottom: 18px;
+    border: 1.5px solid rgba(201, 162, 77, .75);
+    border-radius: 22px;
+    box-shadow: inset 0 0 0 5px rgba(247, 251, 248, 0), inset 0 0 0 6.5px rgba(201, 162, 77, .4);
+    pointer-events: none;
 }
 .ds-bg-light::after {   /* faint kolam dots */
     content: "";
     position: absolute;
     inset: 0;
-    background: radial-gradient(circle, rgba(158, 27, 31, .16) 1.4px, transparent 2px) 0 0 / 26px 26px;
+    background: radial-gradient(circle, rgba(201, 162, 77, .32) 1.3px, transparent 1.9px) 0 0 / 28px 28px;
     mask-image: radial-gradient(ellipse at 50% 55%, transparent 30%, #000 75%);
     -webkit-mask-image: radial-gradient(ellipse at 50% 55%, transparent 30%, #000 75%);
 }
@@ -104,7 +117,7 @@ body.ds-home { --ds-head: 68px; }
     width: 160vmax;
     height: 115%;
     transform: translateX(-50%);
-    background: repeating-conic-gradient(from 150deg at 50% 0, rgba(255, 214, 140, .085) 0deg 3.5deg, transparent 3.5deg 11deg);
+    background: repeating-conic-gradient(from 150deg at 50% 0, rgba(235, 212, 154, .07) 0deg 3.5deg, transparent 3.5deg 11deg);
     mask-image: radial-gradient(ellipse 45% 85% at 50% 0, #000 10%, transparent 75%);
     -webkit-mask-image: radial-gradient(ellipse 45% 85% at 50% 0, #000 10%, transparent 75%);
     opacity: calc(var(--dark) * .9);
@@ -152,7 +165,7 @@ body.ds-home { --ds-head: 68px; }
     font-size: clamp(11px, 1.3vw, 14px);
     letter-spacing: .24em;
     text-transform: uppercase;
-    color: rgba(255, 227, 154, .78);
+    color: rgba(235, 212, 154, .78);
 }
 
 /* Ganesh ji box (square). Static: in flow. Animated: fixed + transformed by JS */
@@ -187,8 +200,8 @@ body.ds-home { --ds-head: 68px; }
     position: absolute;
     inset: 1%;
     border-radius: 50%;
-    background: radial-gradient(circle at 50% 62%, #45270B 0%, #1E1105 60%, #110902 100%);
-    box-shadow: 0 0 0 var(--ring) var(--mt-gold), 0 calc(var(--ring) * 2) calc(var(--ring) * 6) rgba(42, 26, 5, .35);
+    background: radial-gradient(circle at 50% 58%, #2F6A62 0%, #17403B 62%, #0F2B28 100%);
+    box-shadow: 0 0 0 var(--ring) var(--mt-gold), 0 calc(var(--ring) * 2) calc(var(--ring) * 6) rgba(20, 52, 48, .35);
     opacity: clamp(0, calc(var(--e) * 2 - 0.7), 1);
 }
 .ds-mandala {
@@ -226,7 +239,7 @@ body.ds-home { --ds-head: 68px; }
     height: 170%;
     transform: translate(-50%, -50%);
     border-radius: 50%;
-    background: radial-gradient(circle, rgba(255, 196, 98, .55) 0%, rgba(255, 150, 40, .2) 16%, rgba(255, 120, 20, .07) 34%, transparent 56%);
+    background: radial-gradient(circle, rgba(255, 204, 120, .5) 0%, rgba(255, 170, 70, .17) 16%, rgba(255, 150, 50, .05) 34%, transparent 56%);
     mix-blend-mode: screen;
     opacity: calc(.35 + var(--dark, 1) * .65);
     animation: dsFlick 3.2s ease-in-out infinite;
@@ -251,7 +264,7 @@ body.ds-home { --ds-head: 68px; }
     padding: 6px 12px;
     border: 0;
     background: none;
-    color: rgba(255, 227, 154, .85);
+    color: rgba(235, 212, 154, .85);
     font: 800 11px/1 var(--mt-body);
     letter-spacing: .2em;
     text-transform: uppercase;
@@ -286,7 +299,7 @@ body.ds-home { --ds-head: 68px; }
     justify-content: center;
     gap: clamp(14px, 2.5vh, 26px);
     padding: 64px 16px 72px;
-    background: radial-gradient(circle at 50% 58%, #FFFBF0 0%, #FDEFC9 55%, #F3D38A 100%);
+    background: radial-gradient(circle at 50% 55%, #F7FBF8 0%, #E4F2EB 52%, #C8E3D7 100%);
     color: var(--mt-ink);
 }
 .ds-thali-head { text-align: center; }
@@ -295,7 +308,7 @@ body.ds-home { --ds-head: 68px; }
     font-family: var(--mt-deva);
     font-weight: 700;
     font-size: 16px;
-    color: var(--mt-kumkum);
+    color: #2F6E66;
 }
 .ds-thali-title {
     margin: 2px 0 4px;
@@ -310,7 +323,7 @@ body.ds-home { --ds-head: 68px; }
     width: min(86vw, 560px);
     aspect-ratio: 1;
 }
-.ds-plate { position: absolute; inset: 0; width: 100%; height: 100%; filter: drop-shadow(0 20px 28px rgba(42, 26, 5, .32)); }
+.ds-plate { position: absolute; inset: 0; width: 100%; height: 100%; filter: drop-shadow(0 20px 28px rgba(20, 52, 48, .32)); }
 
 .ds-item {
     --pop: 1;
@@ -346,7 +359,7 @@ body.ds-home { --ds-head: 68px; }
     height: 84%;
     margin: 8%;
     overflow: visible;
-    filter: drop-shadow(0 5px 4px rgba(42, 26, 5, .35));
+    filter: drop-shadow(0 5px 4px rgba(20, 52, 48, .35));
 }
 .ds-item-label {
     position: absolute;
@@ -361,7 +374,7 @@ body.ds-home { --ds-head: 68px; }
     color: var(--mt-gold-soft);
     white-space: nowrap;
     line-height: 1.15;
-    box-shadow: 0 4px 10px rgba(42, 26, 5, .25);
+    box-shadow: 0 4px 10px rgba(20, 52, 48, .25);
     transition: background .25s ease, color .25s ease;
 }
 .ds-item-label b { font-size: 12px; font-weight: 800; letter-spacing: .02em; }
@@ -372,9 +385,9 @@ body.ds-home { --ds-head: 68px; }
 .ds-item:hover .ds-item-art::before,
 .ds-item:focus-visible .ds-item-art::before { opacity: 1; transform: scale(1.18); }
 .ds-item:hover .ds-item-label,
-.ds-item:focus-visible .ds-item-label { background: var(--mt-kumkum); color: #fff; }
+.ds-item:focus-visible .ds-item-label { background: #2F6E66; color: #fff; }
 .ds-item:focus-visible { outline: none; }
-.ds-item:focus-visible .ds-item-art { outline: 3px solid var(--mt-kumkum); outline-offset: 2px; }
+.ds-item:focus-visible .ds-item-art { outline: 3px solid #2F6E66; outline-offset: 2px; }
 
 .ds-smoke { animation: dsSmoke 3.4s ease-in-out infinite; transform-box: fill-box; transform-origin: 50% 100%; }
 
@@ -389,7 +402,6 @@ body.ds-home .mt-best { position: relative; z-index: 1; }
     position: sticky;
     top: 0;
     height: 100vh;
-    height: 100svh;
 }
 .ds-js:not(.ds-static) .ds-intro { position: absolute; inset: 0; justify-content: space-between; }
 .ds-js:not(.ds-static) .ds-dev {
@@ -505,7 +517,7 @@ img.ds-plate {
     inset: 0;
     width: 100%;
     height: 100%;
-    filter: drop-shadow(0 22px 26px rgba(42, 26, 5, .35));
+    filter: drop-shadow(0 22px 26px rgba(20, 52, 48, .35));
 }
 /* each item sits on the plate at its base point (left/top), back row a little smaller */
 .ds-item {
@@ -520,7 +532,7 @@ img.ds-plate {
     display: block;
     width: 100%;
     height: auto;
-    filter: drop-shadow(0 6px 5px rgba(42, 26, 5, .4));
+    filter: drop-shadow(0 6px 5px rgba(20, 52, 48, .4));
 }
 .ds-item-label { top: calc(100% - 4px); }
 @media (max-width: 640px) {
@@ -528,4 +540,101 @@ img.ds-plate {
     .ds-item-label { padding: 2px 7px 3px; }
     .ds-item-label b { font-size: 9.5px; }
     .ds-item-label i { font-size: 8.5px; }
+}
+
+@media (max-width: 640px) {
+    .ds-bg-light::before { left: 10px; right: 10px; bottom: 10px; border-radius: 16px; }
+}
+
+/* ==========================================================================
+   Painted scenery (pichwai pieces in images/story/bg-*.webp)
+   Scene 1 (Dev): faint palace arch behind Ganesh ji, elephants, palms, lotus.
+   Scene 2 (Pooja): cows with calves, peacocks on domes, palms, gold jali.
+   --light (0 → 1, set by home-story.js) walks the elephants out and the
+   cows in. Static layout (no JS / reduced motion) hides the scenery.
+   ========================================================================== */
+.ds-stage { --S: max(220px, min(88vw, calc(100vh - 300px), 620px)); }
+.ds-deco { position: absolute; inset: 0; pointer-events: none; overflow: hidden; display: none; }
+.ds-js:not(.ds-static) .ds-deco { display: block; }
+.ds-deco img { position: absolute; height: auto; max-width: none; user-select: none; will-change: transform; }
+
+/* --- scene 1: dusk-toned, fades and walks out as light comes --- */
+.ds-deco--dev { opacity: clamp(0, calc(1 - var(--light) * 1.7), 1); }
+.ds-deco--dev img { filter: brightness(.7) saturate(.78); }
+.ds-deco--dev .d-l { transform: translateX(calc(var(--light) * -24vw)); }
+.ds-deco--dev .d-r { transform: translateX(calc(var(--light) * 24vw)) scaleX(-1); }
+.ds-deco--dev .d-arch {
+    left: 50%;
+    bottom: calc(50vh - var(--S) / 2 - 58px);
+    height: calc(var(--S) * 1.12);
+    width: auto;
+    opacity: .3;
+    filter: brightness(.95) saturate(.6);
+    transform: translateX(-50%) translateY(calc(var(--light) * -5vh)) scale(calc(1 + var(--light) * .25));
+}
+.ds-deco--dev .d-palm { bottom: 2vh; height: min(66vh, 560px); width: auto; }
+.ds-deco--dev .d-palm.d-l { left: -3%; }
+.ds-deco--dev .d-palm.d-r { right: -3%; }
+.ds-deco--dev .d-eleph { bottom: 3vh; width: clamp(110px, 25vw, 400px); }
+.ds-deco--dev .d-eleph.d-l { left: 2%; }
+.ds-deco--dev .d-eleph.d-r { right: 2%; }
+.ds-deco--dev .d-lotus { bottom: -1vh; width: clamp(140px, 24vw, 400px); }
+.ds-deco--dev .d-lotus.d-l { left: 15%; }
+.ds-deco--dev .d-lotus.d-r { right: 15%; }
+
+/* --- scene 2: soft, walks in from the edges --- */
+.ds-deco--pooja { opacity: var(--light); }
+.ds-deco--pooja img { filter: saturate(.85); }
+.ds-deco--pooja .d-l { transform: translateX(calc((1 - var(--light)) * -28vw)); }
+.ds-deco--pooja .d-r { transform: translateX(calc((1 - var(--light)) * 28vw)) scaleX(-1); }
+.ds-deco--pooja .d-palm { bottom: 5vh; height: min(58vh, 500px); width: auto; opacity: .85; }
+.ds-deco--pooja .d-palm.d-l { left: -4%; }
+.ds-deco--pooja .d-palm.d-r { right: -4%; }
+.ds-deco--pooja .d-cow { bottom: 6vh; width: clamp(110px, 20vw, 330px); }
+.ds-deco--pooja .d-cow.d-l { left: 1.5%; }
+.ds-deco--pooja .d-cow.d-r { right: 1.5%; }
+.ds-deco--pooja .d-peacock { top: calc(var(--ds-head) + 110px); width: clamp(80px, 11vw, 190px); }
+.ds-deco--pooja .d-peacock.d-l { left: 2.5%; }
+.ds-deco--pooja .d-peacock.d-r { right: 2.5%; }
+.d-border {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: clamp(34px, 6.5vh, 64px);
+    background: url(../images/story/bg-border.webp) repeat-x center bottom / auto 100%;
+}
+.ds-bg-light::before { bottom: calc(clamp(34px, 6.5vh, 64px) + 10px); }
+
+/* gentle life: palms sway, animals breathe (rotate/translate don't clash with transform) */
+.d-palm { transform-origin: 50% 100%; animation: dsSway 7s ease-in-out infinite alternate; }
+.d-palm.d-r { animation-delay: -3.5s; }
+.d-eleph, .d-cow { animation: dsBreathe 5.5s ease-in-out infinite alternate; }
+.d-r.d-eleph, .d-r.d-cow { animation-delay: -2.7s; }
+@keyframes dsSway { from { rotate: -1.3deg; } to { rotate: 1.3deg; } }
+@keyframes dsBreathe { from { translate: 0 0; } to { translate: 0 -3px; } }
+
+/* footer: gold jali border instead of the marigold toran */
+body.ds-home .mt-toran--flip {
+    transform: none;
+    height: clamp(34px, 5vw, 56px);
+    background: url(../images/story/bg-border.webp) repeat-x center bottom / auto 100%;
+}
+
+@media (max-width: 640px) {
+    .ds-deco--dev .d-palm { height: 40vh; }
+    .ds-deco--dev .d-palm.d-l { left: -14%; }
+    .ds-deco--dev .d-palm.d-r { right: -14%; }
+    .ds-deco--dev .d-eleph { width: 27vw; bottom: 2vh; }
+    .ds-deco--dev .d-lotus { width: 42vw; }
+    .ds-deco--dev .d-lotus.d-l { left: -6%; }
+    .ds-deco--dev .d-lotus.d-r { right: -6%; }
+    .ds-deco--pooja .d-palm { height: 34vh; }
+    .ds-deco--pooja .d-palm.d-l { left: -14%; }
+    .ds-deco--pooja .d-palm.d-r { right: -14%; }
+    .ds-deco--pooja .d-cow { width: 27vw; bottom: 5vh; }
+    .ds-deco--pooja .d-peacock { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+    .d-palm, .d-eleph, .d-cow { animation: none; }
 }
