@@ -25,6 +25,8 @@
     var thali = document.getElementById('dsThali');
     var items = Array.prototype.slice.call(document.querySelectorAll('.ds-item'));
     var canvas = document.getElementById('dsDust');
+    var pandit = document.getElementById('dsPandit');
+    var panditShown = false;
 
     var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     if (reduce) root.classList.add('ds-static');
@@ -126,6 +128,26 @@
         dev.classList.add('is-blessing');
     });
 
+    // Pandit Ji: hover (mouse) or touch rings his bell; the link opens his page
+    if (pandit) {
+        var lastRing = 0;
+        var ringPandit = function () {
+            var now = Date.now();
+            if (now - lastRing < 1400) return;
+            lastRing = now;
+            unlock();
+            setTimeout(bell, actx && actx.state === 'running' ? 0 : 60);
+            pandit.classList.remove('is-ringing');
+            void pandit.offsetWidth;
+            pandit.classList.add('is-ringing');
+        };
+        pandit.addEventListener('pointerenter', function (e) { if (e.pointerType === 'mouse') ringPandit(); });
+        pandit.addEventListener('pointerdown', function (e) { if (e.pointerType !== 'mouse') ringPandit(); });
+        pandit.addEventListener('animationend', function (e) {
+            if (e.animationName === 'dsPanditRing') pandit.classList.remove('is-ringing');
+        });
+    }
+
     // ── static layout (reduced motion): only header colour changes ────
     if (reduce) {
         var intro = document.querySelector('.ds-intro');
@@ -135,6 +157,7 @@
         window.addEventListener('scroll', onStatic, { passive: true });
         onStatic();
         if (hint) hint.addEventListener('click', function () { thaliBlock.scrollIntoView(); });
+        if (pandit) pandit.tabIndex = 0;
         return;
     }
 
@@ -290,6 +313,17 @@
             it.tabIndex = v > .5 ? 0 : -1;
         });
         thaliBlock.classList.toggle('is-live', p > .62);
+
+        // Pandit Ji settles beside the thali, after the samagri
+        if (pandit) {
+            var pan = outCubic(seg(p, .66, .78));
+            pandit.style.setProperty('--pan', pan.toFixed(3));
+            pandit.classList.toggle('is-shown', pan > 0);
+            pandit.classList.toggle('is-live', pan > .6);
+            pandit.tabIndex = pan > .6 ? 0 : -1;
+            var on = pan > .3;
+            if (on !== panditShown) { panditShown = on; document.body.classList.toggle('ds-pandit-on', on); }
+        }
 
         // bell when the thali arrives
         if (p > .66 && !rang) { rang = true; bell(); }
