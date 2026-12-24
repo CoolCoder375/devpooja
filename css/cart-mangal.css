@@ -38,6 +38,8 @@
     box-shadow: -8px 0 30px rgba(20, 52, 48, .3);
     transition: right .4s cubic-bezier(.22, .8, .3, 1);   /* no bounce past the edge */
 }
+/* parked off-screen: drop the shadow so it doesn't bleed onto the right edge */
+.cart-sidebar:not(.active) { box-shadow: none; }
 
 .cart-header {
     position: relative;

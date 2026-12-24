@@ -117,12 +117,9 @@
 
     var cornered = false;
 
-    // Tap Ganesh ji: ring the bell (in the sanctum) or go back up (from the corner)
+    // Tap Ganesh ji: a silent blessing glow (in the sanctum) or go back up (from the corner)
     dev.addEventListener('click', function () {
         if (cornered) { if (reduce) window.scrollTo(0, story.offsetTop); else glideTo(story.offsetTop); return; }
-        unlock();
-        // resume() is async on first tap; ring as soon as the context runs
-        setTimeout(bell, actx && actx.state === 'running' ? 0 : 60);
         dev.classList.remove('is-blessing');
         void dev.offsetWidth;
         dev.classList.add('is-blessing');
@@ -271,7 +268,7 @@
         if (nowCornered !== cornered) {
             cornered = nowCornered;
             dev.classList.toggle('is-cornered', cornered);
-            dev.setAttribute('aria-label', cornered ? 'Shri Ganesh ji: back to the top' : 'Shri Ganesh ji: tap to ring the temple bell');
+            dev.setAttribute('aria-label', cornered ? 'Shri Ganesh ji: back to the top' : 'Shri Ganesh ji: tap for a blessing');
         }
 
         // light
