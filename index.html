@@ -19,7 +19,9 @@
     <link rel="icon" type="image/png" href="images/logo.png">
 </head>
 <body class="mt-home ds-home no-pandit"><!-- remove "no-pandit" once the Pandit Ji page is approved -->
-    <script>document.documentElement.classList.add('ds-js');</script>
+    <script>document.documentElement.classList.add('ds-js');
+        // preview the (unapproved) Pandit Ji links locally: index.html?pandit
+        if (/[?&]pandit\b/.test(location.search)) document.body.classList.remove('no-pandit');</script>
 
     <header class="mt-header ds-header is-dark" id="dsHeader">
         <div class="mt-wrap mt-header-row">
@@ -154,6 +156,16 @@
                         </a>
                     </div>
                 </div>
+
+                <!-- Scene 2: Pandit ji beside the thali (hidden by body.no-pandit until the page is approved) -->
+                <a class="ds-pandit js-pandit" id="dsPandit" href="pages/pandit.html" tabindex="-1" aria-label="Book Pandit Ji for your pooja">
+                    <span class="ds-pandit-glow" aria-hidden="true"></span>
+                    <span class="ds-pandit-fig">
+                        <img src="images/story/pandit-seated.webp" width="583" height="760" alt="" loading="lazy" decoding="async">
+                        <span class="ds-pandit-ring" aria-hidden="true"></span>
+                    </span>
+                    <span class="ds-pandit-label"><b>Book Pandit Ji</b><i lang="hi">पंडित जी बुलाएँ</i></span>
+                </a>
             </div>
         </section>
 
@@ -416,7 +428,7 @@
     <!-- Floating Pandit Button -->
     <a href="pages/pandit.html" class="floating-pandit js-pandit" id="panditBtn" aria-label="Book a Pandit">
         <div class="pandit-circle">
-            <span class="pandit-emoji">🧘‍♂️</span>
+            <img class="pandit-bust" src="images/story/pandit-bust.webp" width="300" height="317" alt="" loading="lazy" decoding="async">
         </div>
         <span class="pandit-label">Pandit Ji</span>
     </a>

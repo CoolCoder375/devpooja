@@ -638,3 +638,145 @@ body.ds-home .mt-toran--flip {
 @media (prefers-reduced-motion: reduce) {
     .d-palm, .d-eleph, .d-cow { animation: none; }
 }
+
+/* ==========================================================================
+   Pandit Ji beside the thali (scene 2) + bust medallion floating button.
+   Everything carries .js-pandit, so body.no-pandit hides it until approved.
+   --pan (0 → 1) is set by home-story.js as the thali settles.
+   ========================================================================== */
+.ds-pandit {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: min(60vw, 260px);
+    margin: 10px auto 28px;
+    text-decoration: none;
+    color: inherit;
+    -webkit-tap-highlight-color: transparent;
+}
+.ds-pandit-fig { position: relative; display: block; width: 100%; }
+.ds-pandit-fig img {
+    display: block;
+    width: 100%;
+    height: auto;
+    filter: saturate(.8) drop-shadow(0 14px 18px rgba(20, 52, 48, .22));
+    transform-origin: 50% 100%;
+    animation: dsPanditBreathe 4.8s ease-in-out infinite;
+}
+@keyframes dsPanditBreathe {
+    0%, 100% { transform: scale(1, 1); }
+    50% { transform: scale(1.006, 1.012); }
+}
+.ds-pandit-glow {
+    position: absolute;
+    left: 50%;
+    top: 40%;
+    width: 120%;
+    aspect-ratio: 1;
+    transform: translate(-50%, -50%);
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(235, 212, 154, .55) 0%, rgba(235, 212, 154, .18) 45%, transparent 70%);
+    pointer-events: none;
+}
+/* gold shimmer from the bell in his hand */
+.ds-pandit-ring {
+    position: absolute;
+    left: 69.5%;
+    top: 63%;
+    width: 18%;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    border: 2px solid rgba(235, 212, 154, .95);
+    box-shadow: 0 0 12px rgba(235, 212, 154, .8);
+    transform: translate(-50%, -50%) scale(.3);
+    opacity: 0;
+    pointer-events: none;
+}
+.ds-pandit.is-ringing .ds-pandit-ring { animation: dsPanditRing 1.1s ease-out; }
+.ds-pandit.is-ringing .ds-pandit-fig img { animation: dsPanditNod .9s ease-in-out, dsPanditBreathe 4.8s ease-in-out infinite; }
+@keyframes dsPanditRing {
+    0% { opacity: .95; transform: translate(-50%, -50%) scale(.3); }
+    100% { opacity: 0; transform: translate(-50%, -50%) scale(2.4); }
+}
+@keyframes dsPanditNod {
+    0%, 100% { rotate: 0deg; }
+    30% { rotate: -1.2deg; }
+    65% { rotate: .8deg; }
+}
+.ds-pandit-label {
+    position: relative;
+    z-index: 1;
+    margin-top: -6%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 7px 16px 6px;
+    border-radius: 999px;
+    background: linear-gradient(180deg, #2F6A62, #1B4641);
+    border: 1.5px solid var(--mt-gold, #C9A24D);
+    box-shadow: 0 6px 16px rgba(20, 52, 48, .28);
+    color: #F2F8F4;
+    line-height: 1.15;
+    white-space: nowrap;
+    transition: transform .25s ease, box-shadow .25s ease;
+}
+.ds-pandit-label b { font-size: .86rem; letter-spacing: .3px; }
+.ds-pandit-label i { font-style: normal; font-size: .74rem; color: #EBD49A; font-family: 'Noto Sans Devanagari', sans-serif; }
+.ds-pandit:hover .ds-pandit-label,
+.ds-pandit:focus-visible .ds-pandit-label { transform: translateY(-2px); box-shadow: 0 10px 22px rgba(20, 52, 48, .34); }
+.ds-pandit:focus-visible { outline: none; }
+.ds-pandit:focus-visible .ds-pandit-label { outline: 2px solid var(--mt-gold, #C9A24D); outline-offset: 3px; }
+
+/* animated layout: seated at the right of the thali, in place of the right-hand cow */
+.ds-js:not(.ds-static) .ds-pandit {
+    --pan: 0;
+    position: absolute;
+    right: max(2%, calc(50% - 360px - min(26vw, 300px)));
+    bottom: 5vh;
+    width: min(21vw, calc((100vh - 120px) * .42), 300px);
+    margin: 0;
+    z-index: 3;
+    opacity: var(--pan);
+    transform: translateX(calc((1 - var(--pan)) * 14vw));
+    pointer-events: none;
+    visibility: hidden;
+}
+.ds-js:not(.ds-static) .ds-pandit.is-live { pointer-events: auto; visibility: visible; }
+.ds-js:not(.ds-static) .ds-pandit.is-shown { visibility: visible; }
+body.ds-home:not(.no-pandit) .ds-deco--pooja .d-cow.d-r { display: none; }
+
+@media (max-width: 900px) {
+    .ds-js:not(.ds-static) .ds-pandit { right: 1%; width: min(24vw, 230px); }
+}
+@media (max-width: 640px) {
+    /* phones: sits under the thali on the right, label stays readable */
+    .ds-js:not(.ds-static) .ds-pandit { right: 2%; bottom: 7vh; width: min(30vw, 22vh, 150px); }
+    .ds-pandit-label { padding: 5px 10px 4px; }
+    .ds-pandit-label b { font-size: .72rem; }
+    .ds-pandit-label i { font-size: .64rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+    .ds-pandit-fig img, .ds-pandit.is-ringing .ds-pandit-fig img { animation: none; }
+}
+
+/* floating button: real bust in a peacock-and-gold medallion */
+body.ds-home .pandit-circle {
+    overflow: hidden;
+    background: radial-gradient(circle at 50% 40%, #2F6A62, #1B4641);
+    border: 3px solid var(--mt-gold, #C9A24D);
+    box-shadow: 0 8px 22px rgba(20, 52, 48, .4), 0 0 0 5px rgba(235, 212, 154, .25);
+}
+body.ds-home .pandit-circle::before { display: none; }
+.pandit-bust {
+    width: 112%;
+    height: 112%;
+    object-fit: cover;
+    object-position: 50% 10%;
+    margin-top: 14%;
+    filter: saturate(.85);
+}
+body.ds-home .pandit-label { background: linear-gradient(180deg, #2F6A62, #1B4641); color: #F2F8F4; border-color: var(--mt-gold, #C9A24D); }
+/* hide the floating button while the seated Pandit Ji is on screen */
+body.ds-home .floating-pandit { transition: opacity .35s ease, transform .35s ease; }
+body.ds-home.ds-pandit-on .floating-pandit { opacity: 0; pointer-events: none; }
