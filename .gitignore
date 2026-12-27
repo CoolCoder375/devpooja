@@ -1,1 +1,6 @@
 test/*
+# local secrets: Delhivery MCP credentials
+mcp.txt
+macp.txt
+*mcp*.txt
+.mcp.json
