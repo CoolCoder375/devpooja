@@ -14,7 +14,7 @@ const SHEETS_CONFIG = {
 
     // Data range (Sheet name and columns)
     // A=ID, B=Name, C=Category, D=Price, E=Image, F=Description, G=Features, H=Quantity, I=Featured, J-M=Additional Images, N=Variant Group, O=Variant Label
-    range: 'Products!A2:O',
+    range: 'Products!A2:P',
 
     // Apps Script Web App URL (for writing products from admin panel)
     // IMPORTANT: Deploy your Apps Script first, then paste the URL here
